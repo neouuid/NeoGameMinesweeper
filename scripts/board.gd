@@ -4,9 +4,6 @@ extends Control
 signal game_won()
 signal game_lost()
 
-@onready var scroll_container: ScrollContainer = $ScrollContainer
-@onready var grid_container: GridContainer = $ScrollContainer/GridContainer
-
 var cell_scene: PackedScene = preload("res://scenes/cell.tscn")
 
 var grid_width: int = 10
@@ -19,25 +16,15 @@ var game_over: bool = false
 var revealed_count: int = 0
 var flagged_count: int = 0
 
-var max_cell_size: float = 48.0
+var max_cell_size: float = 120.0
 var min_cell_size: float = 20.0
 
-var last_size: Vector2 = Vector2.ZERO
-
 func _ready() -> void:
-	await get_tree().process_frame
-	last_size = size
-	_on_resized()
-
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_RESIZED:
-		if size != last_size:
-			last_size = size
-			_on_resized()
+	resized.connect(_on_resized)
 
 func _on_resized() -> void:
 	if cells.size() > 0:
-		_update_cell_sizes()
+		_update_layout()
 
 func setup(width: int, height: int, mines: int) -> void:
 	grid_width = width
@@ -50,7 +37,9 @@ func setup(width: int, height: int, mines: int) -> void:
 	revealed_count = 0
 	flagged_count = 0
 	await get_tree().process_frame
-	_update_cell_sizes()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_update_layout()
 
 func _clear_board() -> void:
 	for cell: Cell in cells:
@@ -58,7 +47,6 @@ func _clear_board() -> void:
 	cells.clear()
 
 func _create_cells() -> void:
-	grid_container.columns = grid_width
 	for y: int in range(grid_height):
 		for x: int in range(grid_width):
 			var cell: Cell = cell_scene.instantiate() as Cell
@@ -66,25 +54,37 @@ func _create_cells() -> void:
 			cell.grid_y = y
 			cell.revealed.connect(_on_cell_revealed)
 			cell.flagged.connect(_on_cell_flagged)
-			grid_container.add_child(cell)
+			add_child(cell)
 			cells.append(cell)
 
 func _calculate_cell_size() -> float:
-	var available_width: float = scroll_container.size.x - 24.0
-	var available_height: float = scroll_container.size.y - 24.0
+	var available_width: float = size.x - 40.0
+	var available_height: float = size.y - 40.0
 
 	var cell_size_by_width: float = available_width / float(grid_width)
 	var cell_size_by_height: float = available_height / float(grid_height)
 
 	var cell_size: float = min(cell_size_by_width, cell_size_by_height)
-	cell_size = clamp(cell_size, min_cell_size, max_cell_size)
+	# Removed clamp to ensure it always fits perfectly
+	# cell_size = clamp(cell_size, min_cell_size, max_cell_size)
 
 	return cell_size
 
-func _update_cell_sizes() -> void:
+func _update_layout() -> void:
 	var cell_size: float = _calculate_cell_size()
+	var total_width: float = cell_size * float(grid_width)
+	var total_height: float = cell_size * float(grid_height)
+	var offset_x: float = (size.x - total_width) / 2.0
+	var offset_y: float = (size.y - total_height) / 2.0
+
 	for cell: Cell in cells:
-		cell.set_cell_size(cell_size)
+		cell.custom_minimum_size = Vector2(cell_size, cell_size)
+		cell.set_anchors_and_offsets_preset(0)
+		cell.size = Vector2(cell_size, cell_size)
+		cell.position = Vector2(
+			offset_x + float(cell.grid_x) * cell_size,
+			offset_y + float(cell.grid_y) * cell_size
+		)
 
 func _place_mines(first_click_x: int, first_click_y: int) -> void:
 	var available_cells: Array[Cell] = []

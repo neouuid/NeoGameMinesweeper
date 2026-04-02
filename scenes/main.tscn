@@ -34,6 +34,7 @@ grow_vertical = 2
 [node name="TitleLabel" type="Label" parent="MenuScreen/VBoxContainer"]
 layout_mode = 2
 custom_minimum_size = Vector2(200, 50)
+theme_override_colors/font_color = Color(0.2, 0.25, 0.3, 1)
 text = "💣 扫雷游戏 💣"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -43,6 +44,7 @@ layout_mode = 2
 
 [node name="PresetLabel" type="Label" parent="MenuScreen/VBoxContainer"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.35, 0.4, 1)
 text = "预设难度："
 horizontal_alignment = 1
 
@@ -66,6 +68,7 @@ layout_mode = 2
 
 [node name="CustomLabel" type="Label" parent="MenuScreen/VBoxContainer"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.35, 0.4, 1)
 text = "自定义难度："
 horizontal_alignment = 1
 
@@ -78,6 +81,7 @@ layout_mode = 2
 [node name="WidthLabel" type="Label" parent="MenuScreen/VBoxContainer/CustomSettings/WidthHBox"]
 layout_mode = 2
 custom_minimum_size = Vector2(60, 0)
+theme_override_colors/font_color = Color(0.4, 0.45, 0.5, 1)
 text = "宽度："
 
 [node name="WidthSpinBox" type="SpinBox" parent="MenuScreen/VBoxContainer/CustomSettings/WidthHBox"]
@@ -93,6 +97,7 @@ layout_mode = 2
 [node name="HeightLabel" type="Label" parent="MenuScreen/VBoxContainer/CustomSettings/HeightHBox"]
 layout_mode = 2
 custom_minimum_size = Vector2(60, 0)
+theme_override_colors/font_color = Color(0.4, 0.45, 0.5, 1)
 text = "高度："
 
 [node name="HeightSpinBox" type="SpinBox" parent="MenuScreen/VBoxContainer/CustomSettings/HeightHBox"]
@@ -108,6 +113,7 @@ layout_mode = 2
 [node name="MinesLabel" type="Label" parent="MenuScreen/VBoxContainer/CustomSettings/MinesHBox"]
 layout_mode = 2
 custom_minimum_size = Vector2(60, 0)
+theme_override_colors/font_color = Color(0.4, 0.45, 0.5, 1)
 text = "地雷："
 
 [node name="MinesSpinBox" type="SpinBox" parent="MenuScreen/VBoxContainer/CustomSettings/MinesHBox"]
@@ -119,6 +125,7 @@ value = 10.0
 
 [node name="DensityLabel" type="Label" parent="MenuScreen/VBoxContainer/CustomSettings"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.45, 0.5, 1)
 text = "地雷密度：0%"
 horizontal_alignment = 1
 
@@ -145,6 +152,7 @@ custom_minimum_size = Vector2(0, 50)
 [node name="MineLabel" type="Label" parent="GameScreen/TopBar"]
 layout_mode = 2
 custom_minimum_size = Vector2(80, 0)
+theme_override_colors/font_color = Color(0.2, 0.25, 0.3, 1)
 text = "💣 0"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -165,6 +173,7 @@ size_flags_horizontal = 3
 [node name="TimerLabel" type="Label" parent="GameScreen/TopBar"]
 layout_mode = 2
 custom_minimum_size = Vector2(80, 0)
+theme_override_colors/font_color = Color(0.2, 0.25, 0.3, 1)
 text = "⏱ 0"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -175,9 +184,15 @@ custom_minimum_size = Vector2(80, 40)
 text = "返回"
 
 [node name="Board" parent="GameScreen" instance=ExtResource("2_board")]
-offset_top = 54.0
-anchor_right = 1.0
+anchors_preset = 15
+anchor_top = 0.0
+anchor_left = 0.0
 anchor_bottom = 1.0
+anchor_right = 1.0
+offset_top = 54.0
+offset_left = 0.0
+offset_bottom = 0.0
+offset_right = 0.0
 grow_horizontal = 2
 grow_vertical = 2
 

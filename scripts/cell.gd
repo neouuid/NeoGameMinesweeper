@@ -13,32 +13,21 @@ enum CellState { HIDDEN, REVEALED, FLAGGED }
 
 var state: CellState = CellState.HIDDEN
 
-var _normal_color: Color = Color(0.7, 0.7, 0.7)
-var _revealed_color: Color = Color(0.9, 0.9, 0.9)
-var _mine_color: Color = Color(1, 0.3, 0.3)
-
-var cell_size: float = 32.0
+var _normal_color: Color = Color(0.85, 0.88, 0.92) # 浅灰蓝色（未翻开）
+var _revealed_color: Color = Color(0.98, 0.99, 1.0) # 极浅的蓝白色（已翻开）
+var _mine_color: Color = Color(0.95, 0.5, 0.5) # 柔和的浅红色（地雷）
 
 func _ready() -> void:
+	set_anchors_and_offsets_preset(0)
+	size_flags_horizontal = 0
+	size_flags_vertical = 0
 	pressed.connect(_on_pressed)
-	button_down.connect(_on_button_down)
-	button_up.connect(_on_button_up)
 	gui_input.connect(_on_gui_input)
 	_update_appearance()
-
-func set_cell_size(size: float) -> void:
-	cell_size = size
-	custom_minimum_size = Vector2(cell_size, cell_size)
 
 func _on_pressed() -> void:
 	if state == CellState.HIDDEN:
 		reveal()
-
-func _on_button_down() -> void:
-	pass
-
-func _on_button_up() -> void:
-	pass
 
 func _on_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -101,14 +90,14 @@ func _update_appearance() -> void:
 
 func _set_number_color(count: int) -> void:
 	var colors: Array[Color] = [
-		Color(0, 0, 1),
-		Color(0, 0.5, 0),
-		Color(1, 0, 0),
-		Color(0, 0, 0.5),
-		Color(0.5, 0, 0),
-		Color(0, 0.5, 0.5),
-		Color(0, 0, 0),
-		Color(0.5, 0.5, 0.5)
+		Color(0.1, 0.3, 0.8), # 1: 深蓝色 (Deep Blue)
+		Color(0.1, 0.5, 0.2), # 2: 深绿色 (Deep Green)
+		Color(0.8, 0.2, 0.2), # 3: 鲜红色 (Vivid Red)
+		Color(0.4, 0.1, 0.6), # 4: 深紫色 (Deep Purple)
+		Color(0.8, 0.3, 0.0), # 5: 深橙色 (Deep Orange)
+		Color(0.0, 0.5, 0.5), # 6: 深青色 (Deep Cyan)
+		Color(0.1, 0.1, 0.1), # 7: 近黑色 (Near Black)
+		Color(0.3, 0.3, 0.3)  # 8: 深灰色 (Dark Gray)
 	]
 	if count >= 1 and count <= 8:
-		add_theme_color_override("font_color", colors[count - 1])
+		add_theme_color_override("font_disabled_color", colors[count - 1])
