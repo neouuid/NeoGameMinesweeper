@@ -1,0 +1,197 @@
+[gd_scene load_steps=3 format=3 uid="uid://dqaz9m1p7p4qr"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://cq9y8l0n6o3pq" path="res://scenes/board.tscn" id="2_board"]
+
+[node name="Main" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="MenuScreen" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuScreen"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -200.0
+offset_right = 180.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="MenuScreen/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 50)
+text = "💣 扫雷游戏 💣"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator1" type="HSeparator" parent="MenuScreen/VBoxContainer"]
+layout_mode = 2
+
+[node name="PresetLabel" type="Label" parent="MenuScreen/VBoxContainer"]
+layout_mode = 2
+text = "预设难度："
+horizontal_alignment = 1
+
+[node name="EasyButton" type="Button" parent="MenuScreen/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 40)
+text = "简单 (9×9, 10雷)"
+
+[node name="MediumButton" type="Button" parent="MenuScreen/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 40)
+text = "中等 (16×16, 40雷)"
+
+[node name="HardButton" type="Button" parent="MenuScreen/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 40)
+text = "困难 (30×16, 99雷)"
+
+[node name="HSeparator2" type="HSeparator" parent="MenuScreen/VBoxContainer"]
+layout_mode = 2
+
+[node name="CustomLabel" type="Label" parent="MenuScreen/VBoxContainer"]
+layout_mode = 2
+text = "自定义难度："
+horizontal_alignment = 1
+
+[node name="CustomSettings" type="VBoxContainer" parent="MenuScreen/VBoxContainer"]
+layout_mode = 2
+
+[node name="WidthHBox" type="HBoxContainer" parent="MenuScreen/VBoxContainer/CustomSettings"]
+layout_mode = 2
+
+[node name="WidthLabel" type="Label" parent="MenuScreen/VBoxContainer/CustomSettings/WidthHBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(60, 0)
+text = "宽度："
+
+[node name="WidthSpinBox" type="SpinBox" parent="MenuScreen/VBoxContainer/CustomSettings/WidthHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 5.0
+max_value = 50.0
+value = 10.0
+
+[node name="HeightHBox" type="HBoxContainer" parent="MenuScreen/VBoxContainer/CustomSettings"]
+layout_mode = 2
+
+[node name="HeightLabel" type="Label" parent="MenuScreen/VBoxContainer/CustomSettings/HeightHBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(60, 0)
+text = "高度："
+
+[node name="HeightSpinBox" type="SpinBox" parent="MenuScreen/VBoxContainer/CustomSettings/HeightHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 5.0
+max_value = 30.0
+value = 10.0
+
+[node name="MinesHBox" type="HBoxContainer" parent="MenuScreen/VBoxContainer/CustomSettings"]
+layout_mode = 2
+
+[node name="MinesLabel" type="Label" parent="MenuScreen/VBoxContainer/CustomSettings/MinesHBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(60, 0)
+text = "地雷："
+
+[node name="MinesSpinBox" type="SpinBox" parent="MenuScreen/VBoxContainer/CustomSettings/MinesHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 1.0
+max_value = 1000.0
+value = 10.0
+
+[node name="DensityLabel" type="Label" parent="MenuScreen/VBoxContainer/CustomSettings"]
+layout_mode = 2
+text = "地雷密度：0%"
+horizontal_alignment = 1
+
+[node name="StartCustomButton" type="Button" parent="MenuScreen/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 45)
+text = "开始自定义游戏"
+
+[node name="GameScreen" type="Control" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopBar" type="HBoxContainer" parent="GameScreen"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 50.0
+grow_horizontal = 2
+custom_minimum_size = Vector2(0, 50)
+
+[node name="MineLabel" type="Label" parent="GameScreen/TopBar"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+text = "💣 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="GameScreen/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NewGameButton" type="Button" parent="GameScreen/TopBar"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 40)
+text = "新游戏"
+
+[node name="Control2" type="Control" parent="GameScreen/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimerLabel" type="Label" parent="GameScreen/TopBar"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+text = "⏱ 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackButton" type="Button" parent="GameScreen/TopBar"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 40)
+text = "返回"
+
+[node name="Board" parent="GameScreen" instance=ExtResource("2_board")]
+offset_top = 54.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverDialog" type="AcceptDialog" parent="."]
+title = "游戏结束"
+size = Vector2i(300, 150)
+unresizable = false
+
+[node name="GameOverLabel" type="Label" parent="GameOverDialog"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "游戏结束"
+horizontal_alignment = 1
+vertical_alignment = 1

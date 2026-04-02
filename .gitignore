@@ -1,0 +1,48 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+/build/
+*.exe
+*.pdb
+
+# Claude Code
+.claude/
+
+# Imported assets
+*.import
+
+# Mono / C#
+.idea/
+.mono/
+*.sln
+*.csproj
+*.user
+*.userprefs
+*.pidb
+*.suo
+*.cache
+*.log
+*.assets.cache
+
+# Visual Studio / VS Code
+.vscode/*
+!.vscode/extensions.json
+.vs/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Backup files
+*~
+*.bak
+*.swp
+*.swo
+
+# Temporary files
+*.tmp
+*.temp

@@ -1,0 +1,111 @@
+name: Build Game
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  release:
+    types: [ created ]
+
+env:
+  GODOT_VERSION: 4.2.1
+  EXPORT_NAME: NeoMinesweeper
+
+jobs:
+  build-windows:
+    name: Build Windows
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v1
+        with:
+          godot-version: ${{ env.GODOT_VERSION }}
+          .net: false
+
+      - name: Setup Godot Export Templates
+        run: |
+          Invoke-WebRequest -Uri "https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_export_templates.tpz" -OutFile "templates.tpz"
+          Expand-Archive -Path "templates.tpz" -DestinationPath "."
+          New-Item -ItemType Directory -Path "$env:APPDATA\Godot\export_templates\${{ env.GODOT_VERSION }}.stable" -Force
+          Move-Item -Path "templates\*" -Destination "$env:APPDATA\Godot\export_templates\${{ env.GODOT_VERSION }}.stable" -Force
+
+      - name: Build Windows x64
+        run: |
+          godot --headless --export-release "Windows Desktop (x86_64)" --quit
+
+      - name: Upload Windows x64
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.EXPORT_NAME }}-windows-x64
+          path: build/
+          retention-days: 30
+
+  build-windows-x86:
+    name: Build Windows x86
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v1
+        with:
+          godot-version: ${{ env.GODOT_VERSION }}
+          .net: false
+
+      - name: Godot Export Templates
+        run: |
+          Invoke-WebRequest -Uri "https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_export_templates.tpz" -OutFile "templates.tpz"
+          Expand-Archive -Path "templates.tpz" -DestinationPath "."
+          New-Item -ItemType Directory -Path "$env:APPDATA\Godot\export_templates\${{ env.GODOT_VERSION }}.stable" -Force
+          Move-Item -Path "templates\*" -Destination "$env:APPDATA\Godot\export_templates\${{ env.GODOT_VERSION }}.stable" -Force
+
+      - name: Build Windows x86
+        run: |
+          godot --headless --export-release "Windows Desktop (x86_32)" --quit
+
+      - name: Upload Windows x86
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.EXPORT_NAME }}-windows-x86
+          path: build/
+          retention-days: 30
+
+  release:
+    name: Create Release
+    needs: [ build-windows, build-windows-x86 ]
+    runs-on: ubuntu-latest
+    if: github.event_name == 'release'
+    steps:
+      - name: Download Windows x64
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.EXPORT_NAME }}-windows-x64
+          path: ./windows-x64
+
+      - name: Download Windows x86
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.EXPORT_NAME }}-windows-x86
+          path: ./windows-x86
+
+      - name: Zip Windows x64
+        run: |
+          cd windows-x64 && zip -r ../${{ env.EXPORT_NAME }}-windows-x64.zip .
+
+      - name: Zip Windows x86
+        run: |
+          cd windows-x86 && zip -r ../${{ env.EXPORT_NAME }}-windows-x86.zip .
+
+      - name: Upload Release Assets
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            ${{ env.EXPORT_NAME }}-windows-x64.zip
+            ${{ env.EXPORT_NAME }}-windows-x86.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
